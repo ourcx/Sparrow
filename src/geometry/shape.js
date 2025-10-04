@@ -19,3 +19,19 @@ export function text(renderer, coordinate, { x, y, rotate, text, ...styles }) {
   renderer.restore();
   return textElement;
 }
+
+
+export function link(renderer, coordinate, { x1, y1, x2, y2, ...styles }) {
+  const [p0, p1] = [[x1, y1], [x2, y2]].map(coordinate);
+  return renderer.line({ x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], ...styles });
+}
+
+
+import { line as pathLine } from './d';
+
+export function line(renderer, coordinate, { X, Y, I: I0, ...styles }) {
+  const I = coordinate.isPolar() ? [...I0, I0[0]] : I0;
+  const points = I.map((i) => coordinate([X[i], Y[i]]));
+  const d = pathLine(points);
+  return renderer.path({ d, ...styles });
+}
